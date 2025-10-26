@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App base styles */
+body {
+  background-color: #0b1220; /* dark blue-gray matching prototype */
+  margin: 0;
+  color: #e6eef8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* prevent horizontal scroll caused by fixed pixel widths */
+html, body, #root {
+  overflow-x: hidden;
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* Fixed viewport layout above 768px (md) */
+@media (min-width: 768px) {
+  body {
+    overflow: hidden;
+  }
+  
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .viewport-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+
+  .layout-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+}
+
+/* small helper for focus outlines */
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.18);
+}
+
+/* About Me scrollbar styling (native scrollbars styled lightly) */
+
+/* Widget inner shadow and glow effects */
+.widget-shadow {
+  box-shadow: 
+    0 4px 24px -4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.widget-inner-glow {
+  position: relative;
+}
+
+.widget-inner-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Styled About Me scrollbar to better match Figma: slightly thicker indigo gradient thumb */
+.about-scrollbar {
+  /* Firefox: use thin but colored thumb on a subtle track */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99,102,241,0.9) rgba(2,6,23,0.25);
+}
+
+.about-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.about-scrollbar::-webkit-scrollbar-track {
+  background: rgba(2,6,23,0.25);
+  border-radius: 9999px;
+}
+
+.about-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366F1 0%, #8B5CF6 100%);
+  border-radius: 9999px;
+  border: 2px solid rgba(2,6,23,0.25);
+  background-clip: padding-box;
+}
+
+.about-scrollbar::-webkit-scrollbar-thumb:hover {
+  filter: brightness(0.95);
+}
